@@ -29,10 +29,11 @@
 
 Detailed documentation:
 
-1. [Hardware: motors, sensors, wiring](docs/HARDWARE.md)
-2. [Server, protocol and safety](docs/SERVER.md)
-3. [Training the model](docs/TRAINING.md)
-4. [Testing, problems and fixes](docs/TESTING_AND_PROBLEMS.md)
+1. [Architecture: components, control cycle, timing, states, failure modes, design decisions](docs/ARCHITECTURE.md)
+2. [Hardware: motors, sensors, wiring](docs/HARDWARE.md)
+3. [Server, protocol and safety](docs/SERVER.md)
+4. [Training the model](docs/TRAINING.md)
+5. [Testing, problems and fixes](docs/TESTING_AND_PROBLEMS.md)
 
 ---
 
@@ -50,6 +51,8 @@ This repository covers the first major milestone: **the robot is driven by the s
 ---
 
 ## 2. System architecture
+
+*Full details (control cycle, timing, state diagrams, failure modes, design decisions): [Architecture](docs/ARCHITECTURE.md).*
 
 The robot makes no decisions. It reads its sensors, sends the readings to the server, and executes the command it receives.
 
@@ -80,7 +83,39 @@ Every robot listed in `fleet.json` is driven by the same model. Each robot keeps
 
 ---
 
-## 3. Setup
+## 3. What we did
+
+| When | Stage | What happened |
+|---|---|---|
+| September | Line following | Set up the Pi, wrote motor and sensor tests and an IR line follower. Looked into MQTT when the shared-brain requirement came in |
+| October | Building and remote driving | Built the chassis on the laser cutter, set up the server Pi and its HisarField hotspot, drove the robot from the server with WASD over UDP, fixed swapped and reversed wheels in the pin map |
+| October | Rule-based avoidance | The IR module never worked, so we moved to 3 ToF sensors and a rule-based avoider. Fixed reboots and stuttering with separate batteries |
+| November | Sensors and behavior cloning | Traced ToF failures to wiring, logged hand-driving data, found the first dataset unusable, trained a cloned driver on simulated data |
+| Early December | Behavior cloning works | After about an hour of hand-driving and retraining, the robot copied our driving style. Balanced the motors in software |
+| December | Server architecture and PPO | Moved all decisions to the server, adapted `hardware.py` (filter, timeouts, stop on sensor failure), trained the shared PPO model, then the final model in our own simulator |
+| December 21 | Fully working | Fixed the sensors' shared power wiring, passed the tap/wiggle cable test, drove the robot from the server with the final model |
+
+The full story of each problem and fix is in [Testing, problems and fixes](docs/TESTING_AND_PROBLEMS.md).
+
+---
+
+## 4. Tools and materials
+
+| Category | What we used |
+|---|---|
+| Computers | 2x Raspberry Pi 4 (robot and server), laptops for SSH and training |
+| Sensors | 3x VL53L0X ToF, MPU-6050 gyro |
+| Actuators | L298N motor driver, 2x TT gear motors |
+| Power | Separate batteries for motors and Pi |
+| Fabrication | xTool laser cutter (chassis and mounts), breadboard, jumper wires |
+| Robot software | Python, gpiozero, adafruit-circuitpython-vl53l0x, smbus2 |
+| Server software | Python, numpy, UDP sockets |
+| Training | Stable-Baselines3 (PPO), Gymnasium, PyTorch, C simulator, the course's `pai_gym` |
+| Debugging | SSH, `i2cdetect`, `pinctrl`, `nmap`, our own sensor and cable test scripts |
+
+---
+
+## 5. Setup
 
 Clone this repository to `~/physical-ai` on the server Pi and on every robot.
 
@@ -104,7 +139,7 @@ pip install -r pai_gym/requirements.txt stable-baselines3
 
 ---
 
-## 4. How to run
+## 6. How to run
 
 The robot, the server and the laptop must be on the same network. **For the first test, keep the wheels off the ground.**
 
@@ -136,7 +171,7 @@ cd server && python brain_server.py --repo .. --fleet fleet_sim.json --only sim1
 
 ---
 
-## 5. Result
+## 7. Result
 
 The robot is driven by the server with `policy_final.json`. The sensors no longer drop out while the motors are running, and the robot sees obstacles and changes direction. If the server shuts down or a sensor stops answering, the robot stops on its own.
 
@@ -153,7 +188,7 @@ The robot is driven by the server with `policy_final.json`. The sensors no longe
 
 ---
 
-## 6. Data that lives on the devices
+## 8. Data that lives on the devices
 
 Some data is produced on the robots and the server and is not in this repository:
 
@@ -168,7 +203,7 @@ scp -r pi@<robot_ip>:~/veri ./hand_driving_data
 
 ---
 
-## 7. Next steps
+## 9. Next steps
 
 - **Driving to a target.** How the robot knows where the target is remains an open design question.
 - **Mapping the field** and remembering wrong corridors. The gyro's yaw is already sent to the server and will be useful here.

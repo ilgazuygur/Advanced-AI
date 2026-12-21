@@ -86,6 +86,20 @@ The two motors aren't equally strong: one is much stronger than the other. Inste
 
 The weaker motor needs extra power to **start**, but once it's turning it would overtake the other one at the same power. The kick-start ramp solves both problems. A direction change also triggers a new kick.
 
+### 3.4 What each action does to the wheels
+
+Putting 3.1 – 3.3 together (left power shown as kick-start → normal):
+
+| Action | Left wheel speed | Right wheel speed | Left power | Right power | What the robot does |
+|---|---|---|---|---|---|
+| Forward | 0.20 m/s | 0.20 m/s | 0.50 → 0.35 | 0.30 | Drives straight |
+| Curve left | 0.02 m/s (below 0.05 → stop) | 0.22 m/s | 0 | 0.33 | Pivots forward around the left wheel |
+| Curve right | 0.22 m/s | 0.02 m/s (→ stop) | 0.54 → 0.38 | 0 | Pivots forward around the right wheel |
+| Turn left in place | −0.16 m/s | +0.16 m/s | −0.50 → −0.35 | +0.30 | Spins left |
+| Turn right in place | +0.16 m/s | −0.16 m/s | +0.50 → +0.35 | −0.30 | Spins right |
+
+Because the inner wheel falls below `MIN_HIZ`, the "curve" actions are really forward pivots on one wheel. That's sharper than a true curve, which helps on a small field.
+
 > These values belong to one specific set of motors. A different robot must be re-tuned: change the four values at the top of `hardware.py`.
 
 ---
@@ -113,7 +127,25 @@ Raw VL53L0X readings had two problems on this robot: phantom close readings (the
 | 50 mm – 2 m | Valid |
 | Above 2 m (`TOF_LIMIT`) | Counted as "empty" (4 m) |
 
-The output is the **median of the last 3 accepted readings**. The idea behind the "previous value" rule: a real object comes closer gradually (400 → 200 → 100 → 40 mm), while a phantom reading jumps straight from "empty" to 30 mm.
+The output is the **median of the last 3 accepted readings**.
+
+**Example 1: noise in open space** (raw mm → filtered mm)
+
+| Raw | 400 | 380 | *timeout* | 30 | 30 | 30 | 250 | 8190 | 260 |
+|---|---|---|---|---|---|---|---|---|---|
+| Filtered | 400 | 390 | 390 | 390 | 390 | **4000** | 2125 | 4000 | 260 |
+
+One timeout and two 30 mm phantoms are ignored. The third 30 mm in a row is accepted as "empty" because the last real value was far away. 8190 (sensor's "invalid") becomes "empty".
+
+**Example 2: an obstacle getting closer** (2 cm per reading)
+
+| Raw | 150 | 130 | 110 | 90 | 70 | 50 | 45 | 40 | 35 | 30 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Filtered | 150 | 140 | 130 | 110 | 90 | 70 | 70 | 70 | **50** | 50 |
+
+The median lags about one reading behind. Readings under 50 mm are held at the last valid value until three arrive in a row. Once the object is closer than 50 mm, the robot knows it's really close because the previous value was already under 120 mm.
+
+**Known limitation:** if an object appears suddenly within 5 cm (for example a hand pushed in from the side), the previous value is still "far," so the filter treats it as a phantom and reports "empty." On the field this doesn't happen at driving speed, since obstacles come closer gradually. The side sensors and the 7 cm forward stop still use the same filtered values, so the robot relies on seeing obstacles before they're that close. The idea behind the "previous value" rule: a real object comes closer gradually (400 → 200 → 100 → 40 mm), while a phantom reading jumps straight from "empty" to 30 mm.
 
 ### 4.3 When a sensor fails
 
