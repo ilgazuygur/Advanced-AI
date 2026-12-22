@@ -435,11 +435,6 @@
             <a href="projects.html" aria-current="page">Projects</a>
           </li>
           <li>
-            <a href="https://github.com/ilgazuygur/AdvanceAI/blob/main/Agent/README.md">
-              Documentation
-            </a>
-          </li>
-          <li>
             <a class="gh" href="https://github.com/ilgazuygur"
                target="_blank" rel="noopener noreferrer">
               GitHub ↗
@@ -486,12 +481,12 @@
 
         <div class="buttons">
           <a class="button primary"
-             href="https://github.com/ilgazuygur/AdvanceAI/blob/main/Agent/README.md"
+             href="https://github.com/ilgazuygur/Advanced-AI/blob/main/FrozenLake/README.md"
              target="_blank" rel="noopener noreferrer">
             Read full report ↗
           </a>
           <a class="button"
-             href="https://github.com/ilgazuygur/AdvanceAI/tree/main/Agent/src"
+             href="https://github.com/ilgazuygur/Advanced-AI/tree/main/FrozenLake/src"
              target="_blank" rel="noopener noreferrer">
             View code ↗
           </a>
@@ -595,7 +590,7 @@
 
             <div class="image-box">
               <img
-                src="./Agent/results/learning_curve.png"
+                src="./FrozenLake/results/learning_curve.png"
                 alt="Q-learning success rates of 70%, 58%, and 72%, compared with a 1% random baseline."
                 loading="lazy">
 
@@ -611,7 +606,7 @@
             </figcaption>
 
             <a class="media-link"
-               href="./Agent/results/learning_curve.png"
+               href="./FrozenLake/results/learning_curve.png"
                target="_blank" rel="noopener noreferrer">
               Open full graph ↗
             </a>
@@ -622,7 +617,7 @@
 
             <div class="image-box gif-box" id="gif-box">
               <img
-                src="./Agent/results/learned_agent.gif"
+                src="./FrozenLake/results/learned_agent.gif"
                 alt="The trained FrozenLake agent completing a successful episode."
                 loading="lazy">
 
@@ -645,7 +640,7 @@
                 Hide GIF
               </button>
               <a class="button"
-                 href="./Agent/results/learned_agent.gif"
+                 href="./FrozenLake/results/learned_agent.gif"
                  target="_blank" rel="noopener noreferrer">
                 Open GIF ↗
               </a>
@@ -676,16 +671,92 @@
 
         <div class="buttons">
           <a class="button"
-             href="https://github.com/ilgazuygur/AdvanceAI/blob/main/Agent/README.md">
+             href="https://github.com/ilgazuygur/Advanced-AI/blob/main/FrozenLake/README.md">
             README
           </a>
           <a class="button"
-             href="https://github.com/ilgazuygur/AdvanceAI/tree/main/Agent/src">
+             href="https://github.com/ilgazuygur/Advanced-AI/tree/main/FrozenLake/src">
             Python scripts
           </a>
-          <a class="button" href="./Agent/results/results.csv" download>
+          <a class="button" href="./FrozenLake/results/results.csv" download>
             Download results CSV
           </a>
+        </div>
+      </section>
+    </article>
+
+    <article class="project" id="duckietown" style="margin-top: 32px">
+      <div class="project-intro">
+        <div class="project-top">
+          <span class="project-number">PROJECT 02</span>
+          <span class="badge">Robotics</span>
+        </div>
+
+        <h2>Duckietown Robot</h2>
+
+        <p class="description">
+          A robot car that avoids obstacles with three distance sensors
+          and no camera. A separate server runs the trained model and
+          sends the car a drive command 20 times a second. Built with
+          Doruk Ersoy.
+        </p>
+
+        <ul class="tags">
+          <li>Python</li>
+          <li>PPO</li>
+          <li>Raspberry Pi 4</li>
+          <li>UDP</li>
+          <li>C simulator</li>
+        </ul>
+
+        <div class="buttons">
+          <a class="button primary"
+             href="https://github.com/ilgazuygur/Advanced-AI/blob/main/Duckietown/README.md"
+             target="_blank" rel="noopener noreferrer">
+            Read full report ↗
+          </a>
+          <a class="button"
+             href="https://github.com/ilgazuygur/Advanced-AI/tree/main/Duckietown"
+             target="_blank" rel="noopener noreferrer">
+            View code ↗
+          </a>
+          <a class="button" href="https://ilgazuygur.github.io/">
+            Drive it in your browser ↗
+          </a>
+        </div>
+      </div>
+
+      <section class="project-section">
+        <h3>Results</h3>
+        <div class="table-wrap" tabindex="0"
+             role="region" aria-label="Duckietown results">
+          <table>
+            <caption>Collisions per minute, measured in simulation with the robot's own motor and filter code.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Robot speed</th>
+                <th scope="col">Earlier model</th>
+                <th scope="col">Final model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">0.2 m/s</th>
+                <td>0</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">0.3 m/s</th>
+                <td>2.6</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">0.4 m/s</th>
+                <td>5.1</td>
+                <td>0.1</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </article>

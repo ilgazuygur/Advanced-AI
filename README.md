@@ -2,6 +2,19 @@
 
 Projects from the Advanced AI Concepts class at Hisar School, taught by Sedat Yalçın.
 
+**Class site:** https://ilgazuygur.github.io/Advanced-AI/
+
+| Project | What it is |
+|---|---|
+| [FrozenLake](FrozenLake/README.md) | An agent that learns to cross a slippery lake with Q-learning |
+| [Duckietown](Duckietown/README.md) | A robot car driven by a trained model running on a server |
+
+## FrozenLake
+
+A Q-learning agent trained in Gymnasium. Moving at random it reached the goal in 1 of 100 episodes. After 5,000 training episodes it reached it in 72 of 100. The [report](FrozenLake/README.md) covers the environment, the algorithm and the experiments.
+
+**Project owner:** Ilgaz Uygur
+
 ## Duckietown
 
 A robot car with three distance sensors and no camera. A separate server runs a trained PPO model and sends the robot its drive commands over Wi-Fi, 20 times a second.
@@ -23,6 +36,10 @@ A robot car with three distance sensors and no camera. A separate server runs a 
 
 ```
 Advanced-AI/
+├── index.html, projects.html   the class site
+├── FrozenLake/
+│   ├── src/         agents and training scripts
+│   └── results/     Q-table, graph and recording
 └── Duckietown/
     ├── robot/       code that runs on the car
     ├── server/      the shared brain and the final model
