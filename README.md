@@ -213,4 +213,4 @@ scp -r pi@<robot_ip>:~/veri ./hand_driving_data
 
 ## Credits
 
-`pai_robot/` and `pai_gym/` come from the course's [physical-ai](https://github.com/yalcins/physical-ai) framework by Sedat Yalçın (`pai_gym` includes simulator options added for this project). Server/robot architecture adapted from [dorukersoy09/SelfDriving-car](https://github.com/dorukersoy09/SelfDriving-car).
+`pai_robot/` and `pai_gym/` come from the course's [physical-ai](https://github.com/yalcins/physical-ai) framework by Sedat Yalçın (`pai_gym` includes simulator options added for this project)
