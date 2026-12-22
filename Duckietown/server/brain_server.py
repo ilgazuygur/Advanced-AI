@@ -130,7 +130,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--fleet', default=str(HERE / 'fleet.json'))
     p.add_argument('--policy', default=str(HERE / 'policy_latest.json'))
-    p.add_argument('--repo', default=str(Path.home() / 'physical-ai'), help='physical-ai deposunun yeri')
+    p.add_argument('--repo', default=str(Path(__file__).resolve().parents[1]), help='physical-ai deposunun yeri')
     p.add_argument('--mode', choices=['model', 'rule'], default='model')
     p.add_argument('--hz', type=float, default=20.0, help='kontrol dongusu (simulasyon 20 Hz ile egitildi)')
     p.add_argument('--only', nargs='*', help='sadece bu adlardaki robotlar')

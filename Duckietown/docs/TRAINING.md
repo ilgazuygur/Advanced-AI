@@ -121,7 +121,7 @@ python train.py 22              # full training, 11 million steps
 Every 500,000 steps it prints the crash rate and saves a checkpoint. At the end it writes `policy_new.json`. To use it, copy it to the server:
 
 ```bash
-scp policy_new.json pi@<server_ip>:~/physical-ai/server/policy_final.json
+scp policy_new.json pi@<server_ip>:~/Advanced-AI/Duckietown/server/policy_final.json
 ```
 
 The running server picks up the new model within 2 seconds.

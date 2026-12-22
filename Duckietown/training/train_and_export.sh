@@ -10,7 +10,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REPO="${REPO:-$HOME/physical-ai}"
+REPO="${REPO:-$(cd "$HERE/.." && pwd)}"
 STEPS="${STEPS:-500000}"
 RADIUS="${RADIUS:-0.11}"           # m: arabanin merkezinden en uzak koseye (CETVELLE OLC)
 SCENARIO="${SCENARIO:-$HERE/doruk_arena.json}"

@@ -8,7 +8,7 @@ Run these in order whenever the robot has been rebuilt, rewired or hasn't been u
 
 ### Step 1: Sensor test (motors off)
 ```bash
-cd ~/physical-ai/robot && ~/carenv/bin/python car_client.py --test
+cd ~/Advanced-AI/Duckietown/robot && ~/carenv/bin/python car_client.py --test
 ```
 - At startup, all three sensors must print `hazir` (ready).
 - With nothing in front, every value should read `4.00`.
@@ -40,7 +40,7 @@ Put the robot down with at least 15 cm of space around it. The field needs walls
 
 ### Step 5: Model
 ```bash
-python3 brain_server.py --repo ~/physical-ai --only <robot_name> --policy policy_final.json
+python3 brain_server.py --repo ~/Advanced-AI/Duckietown --only <robot_name> --policy policy_final.json
 ```
 
 > [Image: Cable test output, before and after the wiring fix]

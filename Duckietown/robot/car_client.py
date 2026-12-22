@@ -20,7 +20,7 @@ Kullanim (arabada):
   python3 car_client.py --name car1 --test          # sadece sensorleri ekrana yaz, motor yok
   python3 car_client.py --name car1 --calibrate     # MAX_WHEEL_SPEED olcumu
 Laptopta donanimsiz deneme:
-  python3 car_client.py --name sim1 --sim --repo ~/physical-ai --port 5101
+  python3 car_client.py --name sim1 --sim --repo ~/Advanced-AI/Duckietown --port 5101
 """
 import argparse
 import json
@@ -176,7 +176,7 @@ def main():
     p.add_argument('--test', action='store_true', help='sadece sensorleri goster')
     p.add_argument('--calibrate', action='store_true', help='hiz kalibrasyonu')
     p.add_argument('--sim', action='store_true', help='donanim yerine simulasyon (laptopta deneme)')
-    p.add_argument('--repo', default=str(Path.home() / 'physical-ai'), help='--sim icin physical-ai deposu')
+    p.add_argument('--repo', default=str(Path(__file__).resolve().parents[1]), help='--sim icin physical-ai deposu')
     p.add_argument('--scenario', default=None, help='--sim icin senaryo (ad ya da .json yolu)')
     p.add_argument('--seconds', type=float, default=0)
     a = p.parse_args()
